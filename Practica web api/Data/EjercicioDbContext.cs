@@ -1,5 +1,6 @@
 ﻿using Practica_web_api.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 
 namespace Practica_web_api.Data
@@ -15,6 +16,7 @@ namespace Practica_web_api.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<Usuario>(entity =>
             {
                 entity.Property(p => p.Nombre).HasMaxLength(100);

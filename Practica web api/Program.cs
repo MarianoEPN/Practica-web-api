@@ -6,6 +6,8 @@ using Microsoft.OpenApi.Models;
 using Practica_web_api.Repositories;
 using Practica_web_api.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using Practica_web_api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -74,6 +76,19 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddAuthorization();
+
+builder.Services
+ .AddIdentityCore<ApplicationUser>(options =>
+ {
+     options.Password.RequiredLength = 8;
+     options.Password.RequireDigit = true;
+     options.Password.RequireUppercase = true;
+     options.Password.RequireLowercase = true;
+     options.Password.RequireNonAlphanumeric = false;
+     options.User.RequireUniqueEmail = true;
+ })
+ .AddRoles<IdentityRole>()
+ .AddEntityFrameworkStores<EjercicioDbContext>();
 
 var app = builder.Build();
 
