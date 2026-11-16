@@ -5,7 +5,7 @@ using Practica_web_api.Models;
 
 namespace Practica_web_api.Repositories
 {
-    public class UsuarioRepository
+    public class UsuarioRepository : IUsuarioRepository
     {
         private readonly EjercicioDbContext _context;
 
